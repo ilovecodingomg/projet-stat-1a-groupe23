@@ -34,8 +34,8 @@ df_bien_etre <- df_fr |>
 
 
 # Exportation des données nettoyées vers S3
-BUCKET_NAME <- "juuuuuuliette"
-S3_INPUT_FILE_PATH <- "s3://juuuuuuliette/projet_stat/stu_qqq.rds"
+MY_BUCKET <- "juuuuuuliette"
+FILE_KEY_OUT_S3 <- "s3://juuuuuuliette/projet_stat/df_fr.csv"
 
 aws.s3::s3write_using(
   df_fr,
