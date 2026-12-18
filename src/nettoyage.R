@@ -30,7 +30,7 @@ df_absen <- df_fr |>
 #certaines variables n'existe pas pour le questionnaire de la france
 
 df_bien_etre <- df_fr |>
-  select(starts_with("ST267"), starts_with("ST034"), starts_with("ST038"), starts_with("ST265"), starts_with("ST266"), ST315Q01JA, ST315Q09JA, starts_with("WB153"), starts_with("WB154"), WB156Q01HA, starts_with("WB161"), starts_with("WB162"), starts_with("WB163"), BELONG, BULLIED, FEELSAFE)
+  select(CNTSTUID, starts_with("ST267"), starts_with("ST034"), starts_with("ST038"), starts_with("ST265"), starts_with("ST266"), ST315Q01JA, ST315Q09JA, starts_with("WB153"), starts_with("WB154"), WB156Q01HA, starts_with("WB161"), starts_with("WB162"), starts_with("WB163"), BELONG, BULLIED, FEELSAFE)
 
 
 # Exportation des données nettoyées vers S3
