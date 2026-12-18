@@ -1,0 +1,24 @@
+---
+title: "LOG DE NETTOYAGE"
+author: "Juliette"
+format:
+  html:
+    number-sections: true
+    toc: true
+  typst:
+    papersize: a4
+    fontsize: 11pt
+  revealjs: default
+---
+
+***LOG DE NETTOYAGE***
+
++-------+-------------------------------------------+----------+
+| DATE  | DESCRIPTIF                                | AUTEUR   |
++=======+===========================================+==========+
+| 18/12 | - df_fr : données sur la france           | Juliette |
+|       | - df_absen : données sur l'absenteisme    |          |
+|       | - df_bien_etre : données sur le bien être |          |
++-------+-------------------------------------------+----------+
+|       |                                           |          |
++-------+-------------------------------------------+----------+
