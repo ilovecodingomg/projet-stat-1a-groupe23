@@ -30,20 +30,27 @@ summary(df_absen_clean)
 
 table_raison <- df_absen_clean %>%
   filter(MISSSC == 1) %>%
-  mutate(raison = case_when(bored==1 ~ 'bored', 
-                            suspended == 1 ~ 'suspended', 
+  mutate(raison = case_when(bored==1 ~ 'ennui', 
+                            suspended == 1 ~ 'exclusion', 
                             transport == 1  ~ 'transport', 
-                            care_family == 1 ~ 'care_family', 
-                            sick == 1 ~ 'sick', 
-                            not_safe == 1 ~ 'not_safe', 
-                            could_not_pay == 1 ~ 'could_not_pay',
-                            nat_disaster == 1 ~ 'nat_disaster'
+                            care_family == 1 ~ 'soin famille', 
+                            sick == 1 ~ 'malade', 
+                            not_safe == 1 ~ 'insécurité', 
+                            could_not_pay == 1 ~ 'frais administratif',
+                            nat_disaster == 1 ~ 'catastrophe naturelle'
                             )) %>%
   select(raison)
 
-table_raison[is.na(table_raison)] <- 'no_reason'
+table_raison[is.na(table_raison)] <- 'pas de raison'
 table_raison <- table(table_raison)
 
-table_prop <- table_raison/sum(table_raison)
+table_prop <- round(table_raison*100/sum(table_raison), digits=1)
 
-barplot(table_prop)
+bp <- barplot(table_prop, main="raison de l'absentéisme", 
+        xlab='raisons données par les élèves', ylab='proportion sur les absents', 
+        col="blue",  ylim = c(0, max(table_prop) * 1.15))
+
+text(x = bp, y = table_prop, labels = table_prop,
+     pos = 3, font = 2, col = "#1d4e7a")
+
+
