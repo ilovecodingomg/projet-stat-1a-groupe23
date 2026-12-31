@@ -1,3 +1,8 @@
+
+### obsolète -> voir import_net.R
+
+
+
 # ==============================================================================
 # import.R
 # Ce script gère l'importation des données brutes depuis un bucket S3.
