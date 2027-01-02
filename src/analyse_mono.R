@@ -59,10 +59,18 @@ table_prop_raison <- round(table_raison*100/sum(table_raison), digits=1)
 
 bp <- barplot(table_prop_raison, main="raison de l'absentéisme", 
               xlab='raisons données par les élèves', ylab='proportion sur les absents', 
-              col="blue",  ylim = c(0, max(table_prop) * 1.15))
+              col="blue",  ylim = c(0, max(table_prop_raison) * 1.15))
 
 text(x = bp, y = table_prop_raison, labels = table_prop_raison,
     pos = 3, font = 2, col = "#1d4e7a")
+
+
+
+#hypothèses : Les difficultés de transport augmentent la probabilité d'être absent.
+#             Le manque de motivation scolaire augmente le risque d'absentéisme.
+#             Les problèmes de santé augmentent le nombre d'absences.
+
+
 
 ## bien etre 
 
@@ -77,19 +85,47 @@ df_be_absen <- cbind(df_absen, df_bien_etre, by="CNTSTUID") |>
   select(MISSSC, BELONG, BULLIED, FEELSAFE)
 
 
+lookup <- c(a_ete_absen=1, 
+            sentiment_d_appartenance=2, 
+            est_harcele =3, 
+            se_sent_en_securite=4)
+
 df_be_absen <- df_be_absen |> 
-  mutate(BULLIED = case_when( BULLIED > 0 ~ 1, 
-                              BULLIED <= 0 ~ 0), 
-         BELONG = case_when(BELONG >0 ~ 1, 
-                            BELONG <=0 ~ 0),
-         FEELSAFE = case_when(FEELSAFE >=0 ~ 1, 
-                              FEELSAFE <0 ~ 0)
+  mutate(BULLIED = case_when( BULLIED > 0 ~ "oui", 
+                              BULLIED <= 0 ~ "non"), 
+         BELONG = case_when(BELONG >0 ~ "oui", 
+                            BELONG <=0 ~ "non"),
+         FEELSAFE = case_when(FEELSAFE >=0 ~ "oui", 
+                              FEELSAFE <0 ~ "non"),
+         MISSSC = case_when( MISSSC==0 ~ "non", 
+                             MISSSC==1 ~ "oui")
          
   )
 
+df_be_absen <- rename(df_be_absen, all_of(lookup))
 
 table_bien_etre <- df_be_absen |>
   select(1,2) |>
   table()
 
-table_prop_bien_etre <-prop.table(table_bien_etre)*100
+table_prop_bien_etre <- round(prop.table(table_bien_etre), digits=3)*100
+print(table_prop_bien_etre)
+
+table_bien_etre <- df_be_absen |>
+  select(1,3) |>
+  table()
+
+table_prop_bien_etre <- round(prop.table(table_bien_etre), digits=3)*100
+print(table_prop_bien_etre)
+
+table_bien_etre <- df_be_absen |>
+  select(1,4) |>
+  table()
+
+table_prop_bien_etre <- round(prop.table(table_bien_etre), digits=3)*100
+print(table_prop_bien_etre)
+
+# hypothèses : Les élèves qui ont un faible sentiment d'appartenance à leur établissement sont davantage absents.
+#             Les élèves victimes de harcèlement présentent davantage d'absences.
+
+
