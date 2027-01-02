@@ -6,7 +6,7 @@ BUCKET_NAME <- "juuuuuuliette"
 
 # données fr
 
-S3_INPUT_FILE_PATH <- "s3://juuuuuuliette/projet_stat/df_fr.rds"
+S3_INPUT_FILE_PATH <- "s3://juuuuuuliette/diffusion/projet_stat/df_fr.rds"
 
 # Importation des données
 df_fr <-  aws.s3::s3read_using(
@@ -18,7 +18,7 @@ df_fr <-  aws.s3::s3read_using(
 
 # données absenteisme
 
-S3_INPUT_FILE_PATH <- "s3://juuuuuuliette/projet_stat/df_absen.rds"
+S3_INPUT_FILE_PATH <- "s3://juuuuuuliette/diffusion/projet_stat/df_absen.rds"
 
 # Importation des données
 df_absen <-  aws.s3::s3read_using(
@@ -30,7 +30,7 @@ df_absen <-  aws.s3::s3read_using(
 
 # données bien etre
 
-S3_INPUT_FILE_PATH <- "s3://juuuuuuliette/projet_stat/df_bien_etre.rds"
+S3_INPUT_FILE_PATH <- "s3://juuuuuuliette/diffusion/projet_stat/df_bien_etre.rds"
 
 # Importation des données
 df_bien_etre <-  aws.s3::s3read_using(
@@ -42,7 +42,7 @@ df_bien_etre <-  aws.s3::s3read_using(
 
 # données fr
 
-S3_INPUT_FILE_PATH <- "s3://juuuuuuliette/projet_stat/df_perf.rds"
+S3_INPUT_FILE_PATH <- "s3://juuuuuuliette/diffusion/projet_stat/df_perf.rds"
 
 # Importation des données
 df_perf <-  aws.s3::s3read_using(
