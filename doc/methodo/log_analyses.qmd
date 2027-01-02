@@ -1,0 +1,11 @@
+---
+title: "Log d'analyses"
+author: "Juliette Demangel, Antoine Servant et Marius Masson"
+format: pdf
+---
+
+| Date        | Hypothèse   | Analyse     | Résultat    | Décision    |
+|-------------|-------------|-------------|-------------|-------------|
+| À compléter | À compléter | À compléter | À compléter | À compléter |
+
+: Logs d'analyse
