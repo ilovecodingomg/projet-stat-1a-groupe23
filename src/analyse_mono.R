@@ -64,7 +64,6 @@ bp <- barplot(table_prop_raison, main="raison de l'absentéisme",
 text(x = bp, y = table_prop_raison, labels = table_prop_raison,
     pos = 3, font = 2, col = "#1d4e7a")
 
-
 ## bien etre 
 
 
@@ -85,7 +84,7 @@ df_be_absen <- df_be_absen |>
                             BELONG <=0 ~ 0),
          FEELSAFE = case_when(FEELSAFE >=0 ~ 1, 
                               FEELSAFE <0 ~ 0)
-    
+         
   )
 
 
@@ -94,5 +93,3 @@ table_bien_etre <- df_be_absen |>
   table()
 
 table_prop_bien_etre <-prop.table(table_bien_etre)*100
-
-
