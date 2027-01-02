@@ -125,7 +125,39 @@ table_bien_etre <- df_be_absen |>
 table_prop_bien_etre <- round(prop.table(table_bien_etre), digits=3)*100
 print(table_prop_bien_etre)
 
+
+
+#en gardant seulement les élèves qui ont été absen
+
+
+
+
 # hypothèses : Les élèves qui ont un faible sentiment d'appartenance à leur établissement sont davantage absents.
 #             Les élèves victimes de harcèlement présentent davantage d'absences.
 
 
+df_be_absen_2 <- df_be_absen |>
+  filter(a_ete_absen == "oui")
+
+table(df_be_absen_2)
+
+table_bien_etre <- df_be_absen_2 |>
+  select(1,2) |>
+  table()
+
+table_prop_bien_etre <- round(prop.table(table_bien_etre), digits=3)*100
+print(table_prop_bien_etre)
+
+table_bien_etre <- df_be_absen_2 |>
+  select(1,3) |>
+  table()
+
+table_prop_bien_etre <- round(prop.table(table_bien_etre), digits=3)*100
+print(table_prop_bien_etre)
+
+table_bien_etre <- df_be_absen_2 |>
+  select(1,4) |>
+  table()
+
+table_prop_bien_etre <- round(prop.table(table_bien_etre), digits=3)*100
+print(table_prop_bien_etre)
